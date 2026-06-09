@@ -1,0 +1,51 @@
+# Fichiers d'environnement (clés API, mots de passe)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Airflow
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/logs/
+airflow/webserver_config.py
+logs/
+*.pid
+
+# PostgreSQL local
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Données sensibles
+config.yaml
+secrets.yaml
+
+# Fichiers temporaires
+*.tmp
+*.temp
