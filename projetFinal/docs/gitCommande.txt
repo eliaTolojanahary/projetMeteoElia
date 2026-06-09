@@ -1,0 +1,33 @@
+#!/bin/bash
+# setup_codespace.sh
+
+echo "=== Configuration du projet sur Codespace ==="
+
+# Installation PostgreSQL
+sudo apt-get update
+sudo apt-get install -y postgresql postgresql-contrib
+sudo service postgresql start
+
+# Création base de données
+sudo -u postgres psql -c "CREATE DATABASE weather_madagascar;"
+sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'MonMotDePasse123';"
+
+# Installation Python
+pip install --upgrade pip
+pip install apache-airflow psycopg2-binary python-dotenv requests pandas
+
+# Configuration Airflow
+export AIRFLOW_HOME=~/airflow
+airflow db migrate
+
+# Copie des fichiers
+mkdir -p ~/airflow/dags
+cp airflow/dags/weather_etl_dag.py ~/airflow/dags/
+cp -r airflow/static_data ~/airflow/
+
+# Chargement des données
+cd ~/airflow
+python seed.py
+
+# Lancement Airflow
+airflow standalone &
